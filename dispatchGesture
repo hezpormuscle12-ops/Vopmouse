@@ -1,0 +1,12 @@
+// Trong AimAssistService
+private long lastGesture = 0;
+public void microPull(float x, float y) {
+    long now = System.currentTimeMillis();
+    if (now - lastGesture < 16) return; // max 60fps gesture - giống người
+    lastGesture = now;
+    // ... dispatch
+}
+
+// Ẩn app khỏi recents + đổi tên process
+// AndroidManifest: android:excludeFromRecents="true"
+// Dùng Random delay 10-30ms mỗi lần inject
